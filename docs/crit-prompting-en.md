@@ -106,8 +106,10 @@ Interview:
 - Option A (familiar with data & statistics): Assume I am a Senior Data Scientist familiar with this domain: skip basic explanations, focus on statistical rigor, edge cases, and exact numbers.
 - Option B (new unfamiliar domain / need fresh perspective): Assume I am unfamiliar with the nuances of these data/domain: explain your reasoning clearly at each step and flag non-obvious domain pitfalls.
 
-Before writing any analysis code, interview me: ask clarifying questions about the domain, constraints, and goals so we can reason through this problem together.
-Work with me in a step-wise manner and wait for my confirmation before executing each step.
+Work with me in a step-wise manner using this exact sequence, stopping for my confirmation after each stage:
+1. Inspect the data source below (schema / sanity check only — no deep analysis yet).
+2. Interview me with clarifying questions about the domain, constraints, and goals.
+3. Propose a high-level analysis design (`plan-jupyter`: chapters, key hypotheses, statistical checks, and potential pitfalls) and wait for my approval before writing analysis code.
 
 Task:
 Answer the following key questions:
@@ -115,13 +117,13 @@ Answer the following key questions:
 2. [Key question 2]
 3. [Optional: what decision we need to make based on the results]
 
-First, give me a high-level design of the analysis (plan-jupyter: chapters, key hypotheses, statistical checks, and potential pitfalls) that will help us answer these questions given the data and background context above. Keep the process high level at first, tell me what you are thinking before each step, and ask any follow-on questions as needed.
+Keep the process high level at first, tell me what you are thinking before each step, and ask any follow-on questions as needed.
 
 Data source:
 The data is located at [Specify file path, table, or load command, e.g.: data/raw.parquet or sns.load_dataset("penguins")].
 [Choose one schema familiarity option]:
-- Option A (schema unknown): I'm not sure about the exact schema or data quality yet — start by inspecting the data structure, missing values, and potential biases before jumping to conclusions.
-- Option B (schema known): I know the schema well ([briefly describe key columns / keys or point to a schema file/documentation]), so skip exploratory guesswork — just run a quick sanity check on this fresh extract (row counts, date range, nulls, duplicates, unexpected values) before proceeding.
+- Option A (schema unknown): I'm not sure about the exact schema or data quality yet — in Step 1, inspect the data structure, missing values, and potential biases before jumping to conclusions.
+- Option B (schema known): I know the schema well ([briefly describe key columns / keys or point to a schema file/documentation]), so in Step 1 skip exploratory guesswork and just run a quick sanity check on this fresh extract (row counts, date range, nulls, duplicates, unexpected values).
 ```
 
 ### Starter Prompt Breakdown: Why It Works
@@ -237,7 +239,7 @@ Clarifications, temporary mappings (like `"20-Dec" -> "12-20"`), and sampling li
 
 `graphify` builds a knowledge graph of the repository so the agent immediately sees the architecture and file relationships without burning tokens on blind search.
 
-* **When to use it:** medium and large projects (rule of thumb: **10–15+ interconnected files/tables** — SQL/dbt models, ETL scripts, configs, internal modules, and docs).
+* **When to use it:** medium and large projects — useful manually starting around **10–15+ interconnected files/tables** (SQL/dbt models, ETL scripts, configs, internal modules, and docs), and auto-triggered by `graphify-trigger.md` at **>30 files** (or **3+ top-level code modules**).
 * **When it is overkill:** ad-hoc analysis on 1–3 tables and a single notebook — just pass the file paths directly.
 * **Key limitation:** `graphify` only sees **static structure** (code, schemas, dependencies), not **live values** in a specific extract (anomalies like `"20-Dec"`, sudden `NaN` spikes, or distribution shifts). In large projects, the best combo is `graphify` for architecture + code for live-data sanity checks.
 

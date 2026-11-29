@@ -7,6 +7,15 @@ Opinionated, versioned collection of personal rules, modular skills (`SKILL.md`)
 ```text
 ds-agent-kit/
 ├── .agent/
+│   ├── plugins/
+│   │   └── ds-agents/
+│   │       ├── plugin.json
+│   │       └── agents/
+│   │           ├── code-reviewer.md
+│   │           ├── data-recon.md
+│   │           ├── ds-critic.md
+│   │           ├── report-synthesizer.md
+│   │           └── test-writer.md
 │   ├── rules/
 │   │   ├── ds-standards.md
 │   │   ├── general-standards.md
@@ -63,6 +72,18 @@ ds-agent-kit/
 | **`notebook-report-synthesis`** | Compiles completed analysis notebooks into a single executive-ready Markdown report with strict numerical traceability, `[UNVERIFIED]` flagging, and cross-notebook contradiction reconciliation. |
 | **`graphify`** | Standalone skill for building and querying structural knowledge graphs (`graphify-out/`) via the `graphify` CLI or MCP server to navigate unfamiliar codebases and trace dependencies without brute-force file reading. |
 
+### Subagents (Antigravity Plugin: `.agent/plugins/ds-agents/`)
+
+Declarative subagents packaged as a lightweight Antigravity plugin so they run in isolated context windows (auto-discovered locally via `.agent/plugins/` or globally via symlink):
+
+| Subagent | Access | Purpose |
+| :--- | :--- | :--- |
+| **`ds-critic`** | Read-only | Independent analytical & statistical audit of notebooks and conclusions (verifies numbers against `[AI_SUMMARY]`/`stdout`, checks multiple testing, confounders, leakage, and reproducibility). |
+| **`code-reviewer`** | Read-only | Senior engineering code review for Python, notebooks, and general codebases (`Blocker`/`Major`/`Minor`/`Nit` with `file:line`, plus read-only `ruff`/`pytest` checks when available). |
+| **`data-recon`** | Read-only | Data reconnaissance ("graphify for data") — inspects schemas, row counts, dtypes, primary/foreign keys, join cardinalities, nulls, and date ranges, returning a compact Data Passport. |
+| **`report-synthesizer`** | Write | Runs `notebook-report-synthesis` in an isolated context to compile multi-notebook reports (`reports/final_analysis_summary.md`) without bloating the main chat. |
+| **`test-writer`** | Write | Authors and executes unit tests, mock tests, data-contract tests, and minimal CI workflows, reporting verified pass/fail results. |
+
 ### Optional / Chat Skills (`extras/skills/`)
 
 Prompting and chat-level utility skills kept outside `.agent/` so `install.ps1` does not copy them into target coding/DS repositories. Install them globally (`~/.gemini/config/skills/`) or upload to Gemini web chat as needed:
@@ -102,8 +123,9 @@ $KitRoot     = (Get-Location).Path
 $AgentConfig = Join-Path $env:USERPROFILE ".gemini\config"
 
 # Ensure target directories exist
-New-Item -ItemType Directory -Path (Join-Path $AgentConfig "rules")  -Force | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $AgentConfig "skills") -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $AgentConfig "rules")   -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $AgentConfig "skills")  -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $AgentConfig "plugins") -Force | Out-Null
 
 # Symlink all global rules (idempotent: -Force updates existing links)
 Get-ChildItem -Path (Join-Path $KitRoot ".agent\rules") -Filter "*.md" | ForEach-Object {
@@ -116,6 +138,13 @@ Get-ChildItem -Path (Join-Path $KitRoot ".agent\rules") -Filter "*.md" | ForEach
 Get-ChildItem -Path (Join-Path $KitRoot ".agent\skills") -Directory | ForEach-Object {
     New-Item -ItemType SymbolicLink -Force `
       -Path   (Join-Path $AgentConfig "skills\$($_.Name)") `
+      -Target $_.FullName | Out-Null
+}
+
+# Symlink Antigravity subagent plugins (.agent/plugins/*)
+Get-ChildItem -Path (Join-Path $KitRoot ".agent\plugins") -Directory | ForEach-Object {
+    New-Item -ItemType SymbolicLink -Force `
+      -Path   (Join-Path $AgentConfig "plugins\$($_.Name)") `
       -Target $_.FullName | Out-Null
 }
 

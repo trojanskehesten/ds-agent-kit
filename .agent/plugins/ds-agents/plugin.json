@@ -1,0 +1,6 @@
+{
+  "name": "ds-agents",
+  "displayName": "DS Agent Kit Subagents",
+  "version": "1.8.0",
+  "description": "Specialized Antigravity subagents for Data Science and Python engineering: analytical critique (ds-critic), engineering code review (code-reviewer), data reconnaissance (data-recon), multi-notebook report synthesis (report-synthesizer), and test/CI authoring (test-writer)."
+}

@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-11-29
+
+### Added
+- **Antigravity Subagents Plugin (`.agent/plugins/ds-agents/`)** with `plugin.json` and 5 specialized subagents (100% backward-compatible with `.agent/` and `install.ps1`):
+  - `ds-critic` *(read-only)* — independent analytical and statistical audit of notebooks and conclusions.
+  - `code-reviewer` *(read-only)* — senior engineering code review for Python, notebooks, and general codebases.
+  - `data-recon` *(read-only)* — isolated data reconnaissance ("graphify for data") producing a compact Data Passport.
+  - `report-synthesizer` *(write)* — runs `notebook-report-synthesis` in an isolated context to compile multi-notebook reports.
+  - `test-writer` *(write)* — writes and executes unit, mock, and data-contract tests (plus minimal CI workflows when requested).
+- **Join Validation & Data Attrition Funnel** guardrails in `.agent/skills/data-exploration-analysis/references/data-query-guide.md` (`pd.merge(..., validate=...)`, before/after join row counts, and explicit `rows_before -> rows_after` summaries).
+
+### Fixed
+- Resolved execution-order conflict across `Interview`, `Task`, and `Data source` sections in the Starter CRIT Prompt templates in `docs/crit-prompting-en.md` and `docs/crit-prompting-ru.md`.
+- Fixed dark-mode readability of the collapsible `show_ai_summary` HTML helper in `.agent/skills/data-exploration-analysis/references/data-visualization-guide.md` using theme-adaptive colors.
+- Aligned `graphify` file-count threshold wording between `.agent/rules/graphify-trigger.md` and `docs/crit-prompting-en.md` / `docs/crit-prompting-ru.md`.
+- Clarified Windows/PowerShell exception in `.agent/rules/rtk-token-hygiene.md` (wrap supported CLI binaries, not PowerShell cmdlets or object pipelines).
+
+### Changed
+- Added optional, portable subagent delegation hooks (`data-recon` in Step 1; `ds-critic`, `code-reviewer`, and `report-synthesizer` in Step 6) to `.agent/skills/data-exploration-analysis/SKILL.md`.
+- Updated `README.md` with the `.agent/plugins/ds-agents/` directory layout, Subagents table, and global PowerShell plugin symlink instructions.
+
 ## [1.7.0] - 2026-11-27
 
 ### Added

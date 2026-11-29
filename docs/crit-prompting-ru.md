@@ -106,8 +106,10 @@ Interview:
 - Вариант А (знаю данные и статистику): Assume I am a Senior Data Scientist familiar with this domain: skip basic explanations, focus on statistical rigor, edge cases, and exact numbers.
 - Вариант Б (новый незнакомый домен / нужен взгляд со стороны): Assume I am unfamiliar with the nuances of these data/domain: explain your reasoning clearly at each step and flag non-obvious domain pitfalls.
 
-Before writing any analysis code, interview me: ask clarifying questions about the domain, constraints, and goals so we can reason through this problem together.
-Work with me in a step-wise manner and wait for my confirmation before executing each step.
+Work with me in a step-wise manner using this exact sequence, stopping for my confirmation after each stage:
+1. Inspect the data source below (schema / sanity check only — no deep analysis yet).
+2. Interview me with clarifying questions about the domain, constraints, and goals.
+3. Propose a high-level analysis design (`plan-jupyter`: chapters, key hypotheses, statistical checks, and potential pitfalls) and wait for my approval before writing analysis code.
 
 Task:
 Answer the following key questions:
@@ -115,13 +117,13 @@ Answer the following key questions:
 2. [Ключевой вопрос 2]
 3. [Опционально: какое решение мы должны принять по итогам]
 
-First, give me a high-level design of the analysis (plan-jupyter: chapters, key hypotheses, statistical checks, and potential pitfalls) that will help us answer these questions given the data and background context above. Keep the process high level at first, tell me what you are thinking before each step, and ask any follow-on questions as needed.
+Keep the process high level at first, tell me what you are thinking before each step, and ask any follow-on questions as needed.
 
 Data source:
 The data is located at [Укажите путь к файлу, таблице или команду загрузки, например: data/raw.parquet или sns.load_dataset("penguins")].
 [Выберите один из вариантов знания схемы]:
-- Вариант А (схема неизвестна): I'm not sure about the exact schema or data quality yet — start by inspecting the data structure, missing values, and potential biases before jumping to conclusions.
-- Вариант Б (схема известна): I know the schema well ([кратко опишите ключевые колонки / ключи или сошлитесь на файл схемы/документацию]), so skip exploratory guesswork — just run a quick sanity check on this fresh extract (row counts, date range, nulls, duplicates, unexpected values) before proceeding.
+- Вариант А (схема неизвестна): I'm not sure about the exact schema or data quality yet — in Step 1, inspect the data structure, missing values, and potential biases before jumping to conclusions.
+- Вариант Б (схема известна): I know the schema well ([кратко опишите ключевые колонки / ключи или сошлитесь на файл схемы/документацию]), so in Step 1 skip exploratory guesswork and just run a quick sanity check on this fresh extract (row counts, date range, nulls, duplicates, unexpected values).
 ```
 
 ### Разбор стартового промпта: почему он работает
@@ -237,7 +239,7 @@ Please document these assumptions in a Markdown cell in the notebook, update the
 
 `graphify` строит граф знаний по репозиторию, чтобы агент сразу видел архитектуру и связи между файлами, не тратя токены на слепой поиск.
 
-* **Когда стоит использовать:** в средних и крупных проектах (ориентир — **от 10–15 связанных файлов/таблиц**: SQL/dbt-модели, ETL-скрипты, конфиги, внутренние модули и документация).
+* **Когда стоит использовать:** в средних и крупных проектах — полезно запускать вручную примерно **от 10–15 связанных файлов/таблиц** (SQL/dbt-модели, ETL-скрипты, конфиги, внутренние модули и документация), а правило `graphify-trigger.md` включает его автоматически при **>30 файлах** (или **3+ верхнеуровневых модулях**).
 * **Когда избыточен:** в ad-hoc анализе на 1–3 таблицах и одном ноутбуке — проще сразу дать пути к файлам.
 * **Важное ограничение:** `graphify` знает только **статику** (код, схемы, зависимости), но не видит **живые значения** в конкретной выгрузке (аномалии вроде `"20-Dec"`, внезапный всплеск `NaN` или смещение распределения). Поэтому в большом проекте лучшая связка: `graphify` для понимания архитектуры + код для sanity check живых данных.
 

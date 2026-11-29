@@ -25,6 +25,7 @@ Establish the exact schema and live-data reality before making assumptions.
 - Inspect available tables/files, shapes, column names, and data types.
 - Identify key fields (timestamps, IDs, targets, categorical dimensions, join keys).
 - Run a fast sanity check: missing values, duplicates, unexpected string/date formats, and date ranges.
+- **Multi-table recon (optional):** For unfamiliar multi-table datasets (3+ tables/files), prefer delegating initial schema, key, and quality discovery to the `data-recon` subagent (if available) to keep the main context clean.
 
 Consult `references/data-query-guide.md`.
 
@@ -87,3 +88,4 @@ Synthesize findings into a self-contained analytical record.
 - Summarize the methodology, key numerical findings, and how they answer the original question.
 - Explicitly state limitations, assumptions, and unresolved uncertainties.
 - Ensure every claim in Markdown is backed by code output or `[AI_SUMMARY]` evidence.
+- **Independent review & synthesis (optional):** When subagents are available, offer (or run, if requested) an independent pass via `ds-critic` (analytical/statistical rigor) and `code-reviewer` (code & notebook hygiene) before final handoff, and delegate multi-notebook report compilation to `report-synthesizer`.

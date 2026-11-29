@@ -20,9 +20,10 @@ def show_ai_summary(plot_id: str, lines: list[str]) -> None:
     body = f"[AI_SUMMARY | plot_id: {plot_id}]\n" + "\n".join(lines)
     markup = (
         "<details style='margin-top:6px;font-family:monospace;font-size:12px;'>"
-        f"<summary style='cursor:pointer;font-weight:bold;color:#333;'>"
+        f"<summary style='cursor:pointer;font-weight:bold;color:inherit;opacity:0.85;'>"
         f"[AI_SUMMARY | {_html.escape(plot_id)}]</summary>"
-        f"<pre style='background:#f6f8fa;padding:8px;border-radius:4px;margin-top:4px;'>"
+        "<pre style='background:rgba(127,127,127,0.12);color:inherit;"
+        "border:1px solid rgba(127,127,127,0.25);padding:8px;border-radius:4px;margin-top:4px;'>"
         f"{_html.escape(body)}</pre>"
         "</details>"
     )
