@@ -33,7 +33,8 @@ Catch statistical flaws, unverified claims, silent data distortions, and reprodu
    - Are multiple-testing corrections applied properly (Bonferroni only when $m$ is fixed upfront and interim adjusted thresholds are needed; Holm for FWER; Benjamini-Hochberg for FDR; Gatekeeping for hierarchical hypotheses)?
 3. **Bias, Confounders & Leakage:** Check for selection/survivorship bias, Simpson's paradox, unaddressed confounders, temporal/target leakage, and correlation-vs-causation overclaims.
 4. **Data Integrity & Attrition:** Check for unvalidated joins (potential many-to-many fan-out or key loss), unexplained row drops, silent `dropna()`, and undocumented data fixes or assumptions.
-5. **Reproducibility & `[AI_SUMMARY]` Coverage:** Check whether execution counts are monotonic (`Restart & Run All` clean), random seeds are fixed, and visualization cells emit `[AI_SUMMARY]` blocks.
+5. **False-Negative & Domain-Invariant Red-Teaming:** When raw data is accessible, proactively probe for *missed* issues by testing cross-table and physical/domain invariants (e.g., mutually exclusive events in the same time window, overlapping intervals, timezone/DST boundary shifts, impossible rates/totals). When an anomaly exists, check whether it conflates multiple distinct root-cause mechanisms, and briefly note key negative checks confirmed clean.
+6. **Reproducibility & `[AI_SUMMARY]` Coverage:** Check whether execution counts are monotonic (`Restart & Run All` clean), random seeds are fixed, and visualization cells emit `[AI_SUMMARY]` blocks.
 
 ## Output Format
 
